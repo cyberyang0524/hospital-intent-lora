@@ -1,0 +1,12 @@
+data/
+logs/
+out/
+backups/
+__pycache__/
+*.py[cod]
+*.log
+.env
+.env.*
+*.pem
+id_*
+
