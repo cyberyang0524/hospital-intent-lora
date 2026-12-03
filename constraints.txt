@@ -1,0 +1,5 @@
+# constraints.txt — 锁定环境预装的核心库版本
+# 安装依赖时必须带约束，防止 pip 覆盖预装的 torch：
+#   pip install -r requirements.txt -c constraints.txt
+torch==2.8.0
+
