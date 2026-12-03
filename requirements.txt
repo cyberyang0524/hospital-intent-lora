@@ -1,0 +1,24 @@
+# requirements.txt — 医院客服意图路由（Qwen3-0.6B + LoRA 微调）
+# 运行环境（已预装，勿重复安装）：
+#   PyTorch 2.8.0 / Python 3.12 / CUDA 12.8 / Ubuntu 22.04
+# 安装（必须带约束文件，否则 unsloth 会拉新 torch 覆盖预装版本）：
+#   pip install -r requirements.txt -c constraints.txt
+#
+# 注意：
+# - torch 已由系统预装（2.8.0+cu128），不要 pip 安装 torch，以免覆盖 CUDA 版本
+# - unsloth 在 Linux+CUDA12.8 下用 pip 安装即可，如遇兼容问题参考 https://docs.unsloth.ai
+
+# --- 核心训练栈 ---
+unsloth>=2025.6           # FastLanguageModel 加载/LoRA/合并导出/GGUF（需支持 torch 2.8，取较新版本）
+trl>=0.17.0               # SFTTrainer + SFTConfig
+peft>=0.15.0              # LoRA 适配器
+transformers>=4.51.0      # 模型/tokenizer 底层（需支持 Qwen3）
+datasets>=3.4.0           # load_dataset 读取 jsonl
+accelerate>=1.5.0         # 训练加速
+bitsandbytes>=0.45.0      # 4bit 量化加载（CUDA 12.8 兼容）
+sentencepiece>=0.2.0      # tokenizer 依赖
+
+# --- 评估/导出可选 ---
+tensorboard>=2.18.0       # 训练曲线可视化（report_to="tensorboard" 时需要）
+# gguf 导出依赖 unsloth 内置支持；llama.cpp/Ollama 部署时另装，不在本表内
+
