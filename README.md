@@ -24,5 +24,5 @@ Set `BASE_MODEL` and `LORA_DIR` to local paths if needed. The training script ex
 
 ## Research status
 
-The [experiment summary](EXPERIMENT_20261203.md) reports aggregate results from a 2026-12-03 V100 run. The private test set had 94 items. The augmented 1.7B LoRA model scored 88/94; the baseline LoRA model scored 84/94. These results do not establish real-world generalization.
+This repository contains reusable code only. Evaluate on an independent, de-identified real-user test set before drawing conclusions about performance in practice.
 
